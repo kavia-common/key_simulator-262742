@@ -17,6 +17,16 @@
  * limitations under the License.
 */
 
+
+
+/**
+* @defgroup iarmmgrs
+* @{
+* @defgroup hal
+* @{
+**/
+
+
 #ifndef _COMCAST_IR_KEYCODES_H_
 #define _COMCAST_IR_KEYCODES_H_
 
@@ -59,7 +69,31 @@ extern "C" {
 #define KED_DISCRETE_POWER_STANDBY    0x00000051UL
 
 #define KED_SEARCH			0x000000CFUL
-#define KED_SETUP			0x00000092UL
+#define KED_SETUP			0x00000052UL
+
+#define KED_CLOSED_CAPTIONING       0x00000060UL
+#define KED_LANGUAGE                0x00000061UL
+#define KED_VOICE_GUIDANCE          0x00000062UL
+#define KED_HEARTBEAT               0x00000063UL
+#define KED_PUSH_TO_TALK            0x00000064UL
+#define KED_DESCRIPTIVE_AUDIO       0x00000065UL
+#define KED_VOLUME_OPTIMIZE         0x00000066UL
+#define KED_XR2V3                   0x00000067UL
+#define KED_XR5V2                   0x00000068UL
+#define KED_XR11V1                  0x00000069UL
+#define KED_XR11V2                  0x0000006AUL
+#define KED_XR13                    0x0000006BUL
+#define KED_XR11_NOTIFY             0x0000006CUL
+
+#define KED_XR15V1_NOTIFY           0x00000070UL
+#define KED_XR15V1_SELECT           0x00000071UL
+#define KED_XR15V1_PUSH_TO_TALK     0x00000072UL
+
+#define KED_SCREEN_BIND_NOTIFY      0x00000073UL
+
+#define KED_XR16V1_NOTIFY           0x00000074UL
+#define KED_XR16V1_SELECT           0x00000075UL
+#define KED_XR16V1_PUSH_TO_TALK     0x00000076UL
 
 #define KED_RF_POWER	    0x0000007FUL
 #define KED_POWER		    0x00000080UL
@@ -112,6 +146,7 @@ extern "C" {
 #define KED_FRONTPANEL2          0x000000A8UL
 #define KED_OK   		         0x000000A9UL
 #define KED_STAR                 0x000000AAUL
+#define KED_PROGRAM              0x000000ABUL
 
 #define KED_TVPOWER		    0x000000C1UL	// Alt remote
 #define KED_PREVIOUS		0x000000C3UL	// Alt remote
@@ -126,6 +161,11 @@ extern "C" {
 #define KED_FACTORY         0x000000D6UL    //
 #define KED_RFENABLE        0x000000D7UL    //
 #define KED_LIST		    0x000000D8UL
+#define KED_RF_PAIR_GHOST	0x000000EFUL	// Ghost code to implement auto pairing in RF remotes
+#define KED_WPS                 0x000000F0UL    // Key to initiate WiFi WPS pairing
+#define KED_DEEPSLEEP_WAKEUP    0x000000F1UL    // Key to initiate deepsleep wakeup
+#define KED_NEW_BATTERIES_INSERTED 0x000000F2UL // Signals a battery set was replaced
+#define KED_GRACEFUL_SHUTDOWN      0x000000F3UL // Signals an external power supply device is shutting down
 #define KED_UNDEFINEDKEY	0x000000FEUL	// Use for keys not defined here.  Pass raw code as well.
 
 
@@ -146,3 +186,8 @@ extern "C" {
 #endif
 
 #endif /* _COMCAST_IR_KEYCODES_H_ */
+
+
+/** @} */
+/** @} */
+

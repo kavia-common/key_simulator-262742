@@ -85,69 +85,6 @@ lookUpTable table[] =
 
 };
 
-//Scancode Mapping
-typedef struct {
-	int iKeyCode;
-    int iScanCode;
-} Sky_keycodeMap;
-
-static Sky_keycodeMap kSkyKeycodeMapTable [] =
-{
-	{KED_TVPOWER, 0x0C},
-	{KED_MENU, 0xCC},
-	{KED_GUIDE, 0xCC},
-	{KED_STAR, 0x80},
-
-	{KED_DIGIT1, 0x01},
-	{KED_DIGIT2, 0x02},
-	{KED_DIGIT3, 0x03},
-	{KED_DIGIT4, 0x04},
-	{KED_DIGIT5, 0x05},
-	{KED_DIGIT6, 0x06},
-	{KED_DIGIT7, 0x07},
-	{KED_DIGIT8, 0x08},
-	{KED_DIGIT9, 0x09},
-	{KED_DIGIT0, 0x00},
-				  
-	{KED_ARROWUP, 0x58},
-	{KED_CHANNELUP, 0x58},
-	{KED_ARROWDOWN, 0x59},
-	{KED_CHANNELDOWN, 0x59},
-	{KED_ARROWLEFT, 0x5A},
-	{KED_ARROWRIGHT, 0x5B},
-	{KED_SELECT, 0x5C},
-				  
-	{KED_MUTE, 0x0D},
-	{KED_VOLUMEUP, 0x10},
-	{KED_VOLUMEDOWN, 0x11},
-	{KED_PAGEUP, 0x20},
-	{KED_PAGEDOWN, 0x21},
-				  
-	{KED_PLAY, 0x3E},
-	{KED_PAUSE, 0x3E},
-	{KED_FASTFORWARD, 0x28},
-	{KED_REWIND, 0x3D},
-				  
-	{KED_EXIT, 0x83},
-	{KED_SEARCH, 0x7E},
-	{KED_RECORD, 0x40},
-				  
-	{KED_INFO, 0xCB},
-				  
-	{KED_KEYC, 0x6D},
-	{KED_KEYD, 0x6E},
-	{KED_KEYA, 0x6F},
-	{KED_KEYB, 0x70},
-				  
-	{KED_PERIOD, 0xF5},
-	{KED_ONDEMAND, 0xF5},
-	{KED_HELP, 0x81},
-				  
-	{KED_INPUTKEY, 0x29},
-	{KED_POUND, 0x47}
-};
-
-
 #else //else _SKQ_KEY_MAP_1_
 lookUpTable table[] =
 {
@@ -226,7 +163,17 @@ lookUpTable table[] =
 { "deactivate", KED_DMC_DEACTIVATE },
 { "dmcquery", KED_DMC_QUERY },
 { "otrstart", KED_OTR_START },
-{ "strstop", KED_OTR_STOP }
+{ "strstop", KED_OTR_STOP },
+{ "Period", KED_PERIOD },
+{ "push2talk", KED_PUSH_TO_TALK },
+{ "mute", KED_MUTE },
+{ "info", KED_INFO },
+{ "guide", KED_GUIDE },
+{ "keya", KED_KEYA },
+{ "keyb", KED_KEYB },
+{ "keyc", KED_KEYC },
+{ "keyd", KED_KEYD }
+  
 //{ "skip", KED_ }
 //{ "dvdmenu", KED_ }
 //{ "tvjump", KED_ }

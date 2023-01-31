@@ -33,9 +33,6 @@ IARM_Result_t findKeyCode(char command[]);
 IARM_Result_t sendCommand();
 void sendKeyEventToIARM(int keyType, int keyCode);
 void usage(void);
-#if defined _SKQ_KEY_MAP_1_
-static int getScanCode(int keycode, int *uScanCode);
-#endif /*End of _SKQ_KEY_MAP_1_*/
 
 IARM_Result_t UIEventSimulator_Stop(void);
 char* executableName;
@@ -140,7 +137,7 @@ IARM_Result_t UIEventSimulator_Start()
 #endif
 	IARM_Bus_Init(IARM_BUS_UIEVENTSIMULATOR_NAME);
 	IARM_Bus_Connect();
-	UINPUT_init_src (IRMGR_UINPUT_SRC_KEYSIM);
+	UINPUT_init();
 	return IARM_RESULT_SUCCESS;
 }
 
@@ -223,25 +220,6 @@ IARM_Result_t sendCommand()
 	return IARM_RESULT_SUCCESS;
 }
 
-#if defined _SKQ_KEY_MAP_1_
-static int getScanCode(int keycode, int *uScanCode)
-{
-    unsigned char i;
-
-    for (i=0; i < (sizeof(kSkyKeycodeMapTable)/sizeof(kSkyKeycodeMapTable[0])); i++)
-    {
-        if (kSkyKeycodeMapTable[i].iKeyCode == keycode)
-        {
-            *uScanCode = kSkyKeycodeMapTable[i].iScanCode;
-            return kSkyKeycodeMapTable[i].iScanCode;
-        }
-    }
-
-    printf("UNrecognized Key code %d \r\n", keycode);
-    return KED_UNDEFINEDKEY;
-}
-#endif
-
 /**
  * @brief send the key type and key code to IARM
  *
@@ -258,16 +236,13 @@ void sendKeyEventToIARM(int keyType, int keyCode)
         eventData.data.irkey.keyType = keyType;
         eventData.data.irkey.keyCode = keyCode;
         eventData.data.irkey.isFP = 0;
+#ifndef _SKQ_KEY_MAP_1_
         IARM_Bus_BroadcastEvent(IARM_BUS_IRMGR_NAME, (IARM_EventId_t) IARM_BUS_IRMGR_EVENT_IRKEY, (void *)&eventData, sizeof(eventData));
-#if defined _SKQ_KEY_MAP_1_
+#else
         uinput_dispatcher_t dispatcher = UINPUT_GetDispatcher();
         /*Time being replacing scan code with 0 to run the functionality*/
-        uinput_dispatcherScancode_t dispatcherScancode = UINPUT_GetDispatcherScancode ();
-        int uScanCode = KED_UNDEFINEDKEY;
-        getScanCode (keyCode, &uScanCode);
-        dispatcherScancode (uScanCode, keyCode, keyType, 0);
-#endif /*End of _SKQ_KEY_MAP_1_*/
-
+        dispatcher( keyCode, keyType, 0);
+#endif
 }
 
 /**
