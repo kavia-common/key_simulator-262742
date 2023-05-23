@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdbool.h>
 #include "libIBus.h"
 #include "UIEventSimulator.h"
 #include "libIARM.h"
@@ -137,7 +138,11 @@ IARM_Result_t UIEventSimulator_Start()
 #endif
 	IARM_Bus_Init(IARM_BUS_UIEVENTSIMULATOR_NAME);
 	IARM_Bus_Connect();
-	UINPUT_init();
+#ifdef _SKQ_KEY_MAP_1_
+	UINPUT_init(true);
+#else
+	UINPUT_init(false);
+#endif
 	return IARM_RESULT_SUCCESS;
 }
 
