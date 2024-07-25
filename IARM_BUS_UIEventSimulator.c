@@ -24,8 +24,12 @@
 #include "libIBus.h"
 #include "UIEventSimulator.h"
 #include "libIARM.h"
+#ifndef DISABLE_IRMGR_SUPPORT
 #include "irMgr.h"
 #include "irMgrInternal.h"
+#else
+#include "uInputInternal.h"
+#endif
 
 //#define TRACE
 
@@ -109,7 +113,8 @@ int main(int argc, char *argv[])
 
 	if (keyCode >= 0)
 	{
-        #if defined _SKQ_KEY_MAP_1_
+#ifndef DISABLE_IRMGR_SUPPORT
+		#if defined _SKQ_KEY_MAP_1_
 		/* Allow extra time for other apps(for example, asserviced)
 		 * to listen to the event. There is no handshake between
 		 * keySimulator and other apps. Thus there is no way the other
@@ -120,6 +125,17 @@ int main(int argc, char *argv[])
 		 */
 		sleep(1);
         #endif
+#else
+		/* Allow extra time for other apps(for example, asserviced)
+		 * to listen to the event. There is no handshake between
+		 * keySimulator and other apps. Thus there is no way the other
+		 * app notifies keySimulator that the file descriptor of
+		 * /dev/input/eventx is added into the event loop by the other
+		 * app. Therefore, after UI_DEV_CREATE and before sending first
+		 * key, extra one second reasonable delay is given.
+		 */
+		sleep(1);
+#endif //DISABLE_IRMGR_SUPPORT
 		sendCommand();
 	}
 	UIEventSimulator_Stop();
@@ -138,11 +154,15 @@ IARM_Result_t UIEventSimulator_Start()
 #endif
 	IARM_Bus_Init(IARM_BUS_UIEVENTSIMULATOR_NAME);
 	IARM_Bus_Connect();
+#ifndef DISABLE_IRMGR_SUPPORT
 #ifdef _SKQ_KEY_MAP_1_
 	UINPUT_init(true);
 #else
 	UINPUT_init(false);
 #endif
+#else
+	UINPUT_init();
+#endif //DISABLE_IRMGR_SUPPORT
 	return IARM_RESULT_SUCCESS;
 }
 
@@ -192,7 +212,14 @@ IARM_Result_t sendCommand()
 	printf("[FUNC] %s Command=%d repeat=%d interval=%d\n", __FUNCTION__, keyCode, repeat, interval);
 #endif
 
+#ifndef DISABLE_IRMGR_SUPPORT
 #if defined _SKQ_KEY_MAP_1_
+/* Allow a fraction of second for EPG to get ready to receive key events
+ * from the newly created input dev via UINPUT_init()
+*/
+	usleep(50000);
+#endif
+#else
 /* Allow a fraction of second for EPG to get ready to receive key events
  * from the newly created input dev via UINPUT_init()
 */
@@ -237,6 +264,7 @@ void sendKeyEventToIARM(int keyType, int keyCode)
 #endif
 
 	printf("Sending Key (%x, %x) from %s\r\n", keyType, keyCode, executableName);
+#ifndef DISABLE_IRMGR_SUPPORT	
 	IARM_Bus_IRMgr_EventData_t eventData;
         eventData.data.irkey.keyType = keyType;
         eventData.data.irkey.keyCode = keyCode;
@@ -248,6 +276,12 @@ void sendKeyEventToIARM(int keyType, int keyCode)
         /*Time being replacing scan code with 0 to run the functionality*/
         dispatcher( keyCode, keyType, 0);
 #endif
+#else
+        printf("%d:%s: Using UINPUT dipatcher", __LINE__, __func__);
+        uinput_dispatcher_t dispatcher = UINPUT_GetDispatcher();
+        /*Time being replacing scan code with 0 to run the functionality*/
+        dispatcher( keyCode, keyType, 0);
+#endif //DISABLE_IRMGR_SUPPORT
 }
 
 /**

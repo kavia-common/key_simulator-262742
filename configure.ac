@@ -34,11 +34,24 @@ LT_INIT
 m4_ifdef([AM_SILENT_RULES],[AM_SILENT_RULES([yes])],
 [AM_DEFAULT_VERBOSITY=1
 AC_SUBST(AM_DEFAULT_VERBOSITY)])
+IR_DISABLE=" "
 
+AC_ARG_ENABLE([irdisable],
+        AS_HELP_STRING([--enable-irdisable],[This will disable to use IR manager compilation. ]),
+        [
+          case "${enableval}" in
+           yes) IR_DISABLE=true ;;
+            no) IR_DISABLE=false ;;
+             *) AC_MSG_ERROR([bad value ${enableval} for --enable-irdisable ]) ;;
+          esac
+        ],
+        [ echo "Used IR Code base. "])
+AM_CONDITIONAL(IR_DISABLE, [[test x$IR_DISABLE = xtrue]])
+
+AC_SUBST(IR_DISABLE)
 # Checks for programs.
 AC_PROG_CC
 AC_PROG_CXX
-
 
 # Checks for libraries.
 

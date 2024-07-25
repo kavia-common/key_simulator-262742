@@ -32,5 +32,10 @@ include_HEADERS = $(top_srcdir)/RDKIrKeyCodes.h
 
 bin_PROGRAMS = keySimulator
 
+if IR_DISABLE
+keySimulator_SOURCES=IARM_BUS_UIEventSimulator.c uinput.c
+keySimulator_LDADD = $(GLIB_LIBS) -lIARMBus $(DBUS_LIBS)
+else
 keySimulator_SOURCES=IARM_BUS_UIEventSimulator.c
 keySimulator_LDADD = $(GLIB_LIBS) -lIARMBus $(DBUS_LIBS) -luinput
+endif
